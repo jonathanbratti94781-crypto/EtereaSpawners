@@ -1,0 +1,19 @@
+name: EtereaSpawners
+version: '${version}'
+main: dev.eterea.spawners.EtereaSpawners
+api-version: '1.21'
+author: BrattiMc
+description: Upgrades de spawner (quantidade e velocidade) sobre o RoseStacker, pagos com Essência.
+softdepend: [RoseStacker, EtereaEconomy, Vault, PlaceholderAPI, Oraxen]
+commands:
+  etereaspawners:
+    description: Upgrades de spawner do EtereaSpawners
+    usage: '/etereaspawners [reload|info|definir|toggle]'
+    aliases: [espawners, spawnerup]
+permissions:
+  eterea.spawners.upgrade:
+    description: Comprar upgrades de spawner no menu
+    default: true
+  eterea.spawners.admin:
+    description: Administrar o EtereaSpawners (reload, definir nível, toggle)
+    default: op

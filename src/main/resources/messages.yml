@@ -1,0 +1,25 @@
+# Mensagens do EtereaSpawners. Cores: &#RRGGBB (hex por letra) e & legados.
+# Placeholders variam por mensagem: {upgrade} {nivel} {valor} {moeda}
+# {saldo} {spawner} {pilha} {estado} {valor-formatado} {saldo-formatado} {moeda-id}
+# Nome de upgrade/moeda/status vem do variaveis.yml.
+prefixo: '&#283CB0E&#5264C7t&#7D8BDEe&#A7B3F5r&#6878D3e&#283CB0a &8▪ &r'
+sem-permissao: '{prefixo}&cVocê não tem permissão para isso.'
+sem-rosestacker: '{prefixo}&cRoseStacker não encontrado; upgrades desativados.'
+compra-nivel: '{prefixo}&a{upgrade} subiu para o nível &f{nivel}&a por &f{valor} {moeda}&a.'
+compra-toggle: '{prefixo}&a{upgrade} &f{estado}&a por &f{valor} {moeda}&a.'
+sem-saldo: '{prefixo}&cSaldo insuficiente: precisa de &f{valor} {moeda}&c, você tem &f{saldo}&c.'
+moeda-inexistente: '{prefixo}&cA moeda &f{moeda}&c não existe no EtereaEconomy. Avise um admin.'
+economia-ausente: '{prefixo}&cEconomia indisponível no momento; compra recusada.'
+nivel-maximo: '{prefixo}&e{upgrade} já está no nível máximo.'
+ja-possui: '{prefixo}&e{upgrade} já é deste spawner; clique no botão para ligar/desligar.'
+toggle-desativado: '{prefixo}&e{upgrade} está desativado na configuração do servidor.'
+tecnica-indisponivel: '{prefixo}&cEste upgrade não está disponível nesta versão do RoseStacker; nada foi cobrado.'
+nao-e-spawner: '{prefixo}&cOlhe para um spawner para usar isso.'
+reload-ok: '{prefixo}&aConfiguração recarregada.'
+reload-erro: '{prefixo}&cErro no reload; configuração anterior mantida. Veja o console.'
+definido: '{prefixo}&a{upgrade} definido para &f{nivel}&a neste spawner.'
+info: '{prefixo}&7Spawner &f{spawner}&7 (pilha &f{pilha}&7): quantidade &f{quantidade}&7, vel. mínima &f{velocidade-minima}&7, vel. máxima &f{velocidade-maxima}&7, sem IA &f{sem-ia}&7, silencioso &f{silencioso}&7, ignorar luz &f{ignorar-luz}&7, ignorar condições &f{ignorar-condicoes}&7.'
+toggle-alternado: '{prefixo}&a{upgrade}: &f{estado}&a (sem custo, já era seu).'
+ja-possui-config: '{prefixo}&e{upgrade} já está ativo pela configuração do servidor.'
+venda-desativada: '{prefixo}&e{upgrade} não está à venda no momento.'
+moeda-vault: '{prefixo}&cA moeda &f{moeda}&c não está mapeada para o Vault (pagamento.vault.moedas). Avise um admin.'

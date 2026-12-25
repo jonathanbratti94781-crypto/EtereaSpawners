@@ -1,0 +1,210 @@
+# ============================================================
+#  Menus do EtereaSpawners — layout por letras, 9 colunas.
+#  Cada letra do layout é um botão da seção itens.
+#  icone: material, ou 'oraxen:<id>' (fallback pro material
+#  de 'icone-fallback' se o Oraxen/id não existir).
+#  Cores: &#RRGGBB por letra e & legados.
+#
+#  Placeholders nos botões de upgrade/toggle:
+#    {upgrade} {nivel} {max} {proximo} {custo} {custo-formatado}
+#    {moeda} {saldo} {saldo-formatado} {estado} {possui} {ligado}
+#    {clique} {spawner} {spawner-tipo} {pilha} {pilha-texto}
+#    {delay-min} {delay-max} (+ -segundos) {quantidade-extra}
+#    {delay-base} {reducao-ticks} {delay-minimo} {delay-atual}
+#    {delay-proximo} (+ -segundos) {quantidade-proxima-extra}
+#    {saldo-essencia} {saldo-cash} (+ versões -formatado)
+#    {sem-ia} {silencioso} {ignorar-condicoes} (+ -possui/-ligado)
+#  Nome do mob/upgrade/status/moeda vem do variaveis.yml.
+#
+#  Toggle comprado: o botão usa a variante possui-ativado /
+#  possui-desativado (ícone/nome/lore/glow próprios, campo que
+#  faltar herda do botão) e o clique liga/desliga sem custo.
+#  Sem compra, vale nao-possui (ou o botão base).
+#  Ignorar Luz fora da venda some da GUI (só aparece pra quem
+#  já comprou); a letra l continua aceita no layout antigo.
+#  Ações: comprar:<upgrade>  toggle:<toggle>  fechar
+#         confirmar  cancelar  info
+# ============================================================
+
+principal:
+  titulo: '&#17120E&l⚙ &#283CB0U&#5264C7p&#7D8BDEg&#A7B3F5r&#6878D3a&#283CB0d&#5264C7e&#7D8BDEs &8▪ &f{spawner}'
+  layout:
+    - '    i    '
+    - '  q m M  '
+    - '   a s c '
+    - '    x    '
+  filler:
+    icone: GRAY_STAINED_GLASS_PANE
+    nome: ' '
+  itens:
+    i:
+      icone: BOOK
+      nome: '&#C9A227Estatísticas do Spawner'
+      lore:
+        - '&7Tipo: &f{spawner}'
+        - '&7Pilha: &f{pilha} {pilha-texto}'
+        - '&7Delay mínimo: &b{delay-min} ticks &8({delay-min-segundos}s)'
+        - '&7Delay máximo: &b{delay-max} ticks &8({delay-max-segundos}s)'
+        - '&7Quantidade extra: &b+{quantidade-extra} por geração'
+        - ''
+        - '&7Seu saldo: &f{saldo-essencia-formatado} &8▪ &f{saldo-cash-formatado}'
+      acao: 'info'
+    q:
+      icone: CHEST
+      nome: '&#C9A227Quantidade &8▪ &f{nivel}/{max}'
+      lore:
+        - '&7+1 mob por geração a cada nível.'
+        - '&7Extra atual: &b+{quantidade-extra}'
+        - '&7Extra no próximo nível: &b+{quantidade-proxima-extra}'
+        - ''
+        - '&7Próximo nível: &f{proximo}'
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+        - ''
+        - '{clique}'
+      glow: false
+      acao: 'comprar:quantidade'
+    m:
+      icone: CLOCK
+      nome: '&#C9A227Velocidade Mínima &8▪ &f{nivel}/{max}'
+      lore:
+        - '&7Reduz o delay mínimo em {reducao-ticks} ticks por nível.'
+        - '&7Delay mínimo atual: &b{delay-atual} ticks &8({delay-atual-segundos}s)'
+        - '&7Próximo nível: &b{delay-proximo} ticks &8({delay-proximo-segundos}s)'
+        - ''
+        - '&7Comprar nível: &f{proximo}'
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+        - ''
+        - '{clique}'
+      acao: 'comprar:velocidade-minima'
+    M:
+      icone: REPEATER
+      nome: '&#C9A227Velocidade Máxima &8▪ &f{nivel}/{max}'
+      lore:
+        - '&7Reduz o delay máximo em {reducao-ticks} ticks por nível.'
+        - '&7Delay máximo atual: &b{delay-atual} ticks &8({delay-atual-segundos}s)'
+        - '&7Próximo nível: &b{delay-proximo} ticks &8({delay-proximo-segundos}s)'
+        - ''
+        - '&7Comprar nível: &f{proximo}'
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+        - ''
+        - '{clique}'
+      acao: 'comprar:velocidade-maxima'
+    a:
+      icone: ZOMBIE_HEAD
+      nome: '&#C9A227Sem IA &8▪ &f{estado}'
+      lore:
+        - '&7Mobs nascem sem inteligência artificial.'
+        - ''
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+        - ''
+        - '{clique}'
+      acao: 'toggle:sem-ia'
+      variantes:
+        possui-ativado:
+          glow: true
+          lore:
+            - '&7Mobs nascem sem inteligência artificial.'
+            - ''
+            - '&aJá possui ▪ Ativado'
+            - ''
+            - '{clique}'
+        possui-desativado:
+          lore:
+            - '&7Mobs nascem sem inteligência artificial.'
+            - ''
+            - '&eJá possui ▪ Desativado'
+            - ''
+            - '{clique}'
+    s:
+      icone: NOTE_BLOCK
+      nome: '&#C9A227Silencioso &8▪ &f{estado}'
+      lore:
+        - '&7Mobs nascem sem fazer som.'
+        - ''
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+        - ''
+        - '{clique}'
+      acao: 'toggle:silencioso'
+      variantes:
+        possui-ativado:
+          glow: true
+          lore:
+            - '&7Mobs nascem sem fazer som.'
+            - ''
+            - '&aJá possui ▪ Ativado'
+            - ''
+            - '{clique}'
+        possui-desativado:
+          lore:
+            - '&7Mobs nascem sem fazer som.'
+            - ''
+            - '&eJá possui ▪ Desativado'
+            - ''
+            - '{clique}'
+    c:
+      icone: NETHER_STAR
+      nome: '&#C9A227Ignorar Condições &8▪ &f{estado}'
+      lore:
+        - '&7Ignora as condições de spawn do mob'
+        - '&7(bloco, luz, bioma...), nascendo perto'
+        - '&7do spawner, em espaço livre.'
+        - ''
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+        - ''
+        - '{clique}'
+      acao: 'toggle:ignorar-condicoes'
+      variantes:
+        possui-ativado:
+          glow: true
+          lore:
+            - '&7Ignora as condições de spawn do mob,'
+            - '&7nascendo perto do spawner, visível.'
+            - ''
+            - '&aJá possui ▪ Ativado'
+            - ''
+            - '{clique}'
+        possui-desativado:
+          lore:
+            - '&7Ignora as condições de spawn do mob,'
+            - '&7nascendo perto do spawner, visível.'
+            - ''
+            - '&eJá possui ▪ Desativado'
+            - ''
+            - '{clique}'
+    x:
+      icone: BARRIER
+      nome: '&cFechar'
+      acao: 'fechar'
+
+confirmacao:
+  titulo: '&#C9A227Confirmar compra'
+  layout:
+    - '   i     '
+    - '  y   n  '
+  filler:
+    icone: GRAY_STAINED_GLASS_PANE
+    nome: ' '
+  itens:
+    i:
+      icone: PAPER
+      nome: '&#C9A227{upgrade}'
+      lore:
+        - '&7Spawner: &f{spawner} &8(pilha {pilha})'
+        - '&7Nível/estado: &f{nivel} &8→ &f{proximo}'
+        - '&7Custo: &f{custo} {moeda}'
+        - '&7Seu saldo: &f{saldo} {moeda}'
+      acao: 'info'
+    y:
+      icone: LIME_WOOL
+      nome: '&aConfirmar'
+      acao: 'confirmar'
+    n:
+      icone: RED_WOOL
+      nome: '&cCancelar'
+      acao: 'cancelar'

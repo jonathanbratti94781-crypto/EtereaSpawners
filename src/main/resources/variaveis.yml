@@ -1,0 +1,86 @@
+# EtereaSpawners — variáveis de exibição (variaveis.yml)
+#
+# Aqui você controla como cada variável sai para o jogador:
+# nome do mob, nome dos upgrades, status, moeda e formato.
+# Editar + /etereaspawners reload vale na próxima abertura.
+# Arquivo quebrado mantém a última versão válida (console avisa).
+
+# Textos genéricos que as variáveis entregam ({possui}, {clique}...).
+textos:
+  sim: 'Sim'
+  nao: 'Não'
+  nivel-maximo: 'Máximo'
+  clique-comprar: '&aClique para comprar'
+  clique-ativar: '&aClique para ativar'
+  clique-desativar: '&eClique para desativar'
+  ja-possui: '&aJá possui'
+  valor-desconhecido: '?'
+  pilha-singular: 'spawner'
+  pilha-plural: 'spawners'
+
+# Estado dos toggles ({estado} nos botões e no /info).
+status:
+  ativado: '&aAtivado'
+  desativado: '&cDesativado'
+  nao-possui: '&cNão possui'
+  possui-ativado: '&aJá possui ▪ Ativado'
+  possui-desativado: '&eJá possui ▪ Desativado'
+  ativo-config: '&aAtivado &8(config)'
+  bloqueado: '&cBloqueado'
+
+# Nome de cada upgrade/toggle ({upgrade}).
+nomes-upgrades:
+  quantidade: 'Quantidade'
+  velocidade-minima: 'Velocidade Mínima'
+  velocidade-maxima: 'Velocidade Máxima'
+  sem-ia: 'Sem IA'
+  silencioso: 'Silencioso'
+  ignorar-luz: 'Ignorar Luz'
+  ignorar-condicoes: 'Ignorar Condições'
+
+# Nome PT-BR do mob do spawner ({spawner}). Vale acima do nome do RoseStacker; tipo fora da lista usa o nome dele.
+nomes-mobs:
+  PIG: 'Porco'
+  SHEEP: 'Ovelha'
+  CHICKEN: 'Galinha'
+  COW: 'Vaca'
+  SQUID: 'Lula'
+  SPIDER: 'Aranha'
+  ZOMBIE: 'Zumbi'
+  SKELETON: 'Esqueleto'
+  CREEPER: 'Creeper'
+  BLAZE: 'Blaze'
+  ZOMBIFIED_PIGLIN: 'Piglin-Zumbi'
+  MAGMA_CUBE: 'Cubo de Magma'
+  SLIME: 'Slime'
+  BREEZE: 'Vórtice'
+  GLOW_SQUID: 'Lula-Brilhante'
+  ENDERMAN: 'Enderman'
+  GUARDIAN: 'Guardião'
+  WITCH: 'Bruxa'
+  IRON_GOLEM: 'Golem de Ferro'
+  WITHER_SKELETON: 'Esqueleto Wither'
+  RABBIT: 'Coelho'
+
+# Separadores dos números (custo, saldo, pilha).
+formato-numeros:
+  separador-milhar: '.'
+  separador-decimal: ','
+
+# Moeda: nome ({moeda}), símbolo e formato do valor formatado
+# ({custo-formatado}, {saldo-formatado}, {valor-formatado}).
+# posicao: antes = ✦ 45 · depois = 45 ✦
+moedas:
+  essencia:
+    nome: 'Essência'
+    simbolo: '✦'
+    posicao: 'depois'
+    espaco: true
+    casas-decimais: 0
+  cash:
+    nome: 'Cash'
+    simbolo: '◆'
+    posicao: 'depois'
+    espaco: true
+    casas-decimais: 0
+

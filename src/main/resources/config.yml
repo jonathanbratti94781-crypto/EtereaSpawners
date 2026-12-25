@@ -1,0 +1,176 @@
+# ============================================================
+#  EtereaSpawners 1.2.0 — upgrades de spawner sobre o RoseStacker
+#  Autor: BrattiMc (Eterea)
+#
+#  Upgrades de nível (pagos com Essência):
+#    quantidade        +1 mob/geração por nível, até nível 10
+#    velocidade-minima delay mínimo 200 ticks, -10/nível, piso 20 (18 níveis)
+#    velocidade-maxima delay máximo 800 ticks, -40/nível, piso 60 (19 níveis)
+#  Toggles (pagos uma vez com Cash, depois liga/desliga sem custo):
+#    sem-ia, silencioso, ignorar-condicoes.
+#    ignorar-luz saiu da venda na 1.1.0 (subconjunto de
+#    ignorar-condicoes); o core fica atrás de venda-habilitada.
+#
+#  Custo do nível = valor-do-spawner / divisor
+#                   x fator-do-upgrade
+#                   x multiplicador-nivel^(nível atual)
+#                   x tamanho-da-pilha^expoente-pilha
+#  Ex.: porco (45000) velocidade nível 1, pilha 1 = 45 Essência.
+#       pilha de 10 = 450 Essência (o upgrade vale pros 10).
+# ============================================================
+
+geral:
+  # Sem provedor de economia (EtereaEconomy/Vault) ou sem a moeda,
+  # compra é recusada sem cobrar.
+  exigir-economia: true
+  # Upgrades vão pro item ao quebrar com silk touch e voltam ao colocar.
+  silk-touch-preserva: true
+  # true = clique abre tela de confirmação; false = compra direto.
+  confirmar-compra: true
+  permissao-upgrade: 'eterea.spawners.upgrade'
+  permissao-admin: 'eterea.spawners.admin'
+
+# ------------------------------------------------------------
+# Pagamento por comando customizável.
+# O plugin confere o saldo pela API do EtereaEconomy antes e
+# só então executa o comando como console. O comando PRECISA
+# debitar de verdade — se ele não debitar, o upgrade sai grátis.
+# Placeholders: {player} {valor} {moeda} {upgrade} {nivel} {spawner}
+# ------------------------------------------------------------
+pagamento:
+  comando: 'eco remove {player} {moeda} {valor}'
+  # Provedor: auto = EtereaEconomy se presente, senão Vault;
+  # eterea/vault força um deles. Com EtereaEconomy, vale o comando
+  # acima; no Vault, o débito é direto pela API dele.
+  provedor: auto
+  vault:
+    # Vault é moeda ÚNICA: as moedas listadas debitam todas do mesmo
+    # saldo Vault (essencia e cash viram o mesmo bolso). Moeda fora
+    # da lista é recusada sem cobrar. Tire uma da lista para ela não
+    # ser vendida sem o EtereaEconomy.
+    moedas: [essencia, cash]
+
+# ------------------------------------------------------------
+# Valor de cada spawner (espelha a loja do servidor).
+# É a âncora do custo em Essência. Tipo fora da lista usa
+# valor-padrao. Chave = EntityType (RABBIT = spawner etéreo).
+# ------------------------------------------------------------
+valores:
+  divisor: 1000
+  valor-padrao: 50000
+  spawners:
+    PIG: 45000
+    SHEEP: 50000
+    CHICKEN: 60000
+    COW: 90000
+    SQUID: 100000
+    SPIDER: 120000
+    ZOMBIE: 120000
+    SKELETON: 125000
+    CREEPER: 150000
+    BLAZE: 200000
+    ZOMBIFIED_PIGLIN: 320000
+    MAGMA_CUBE: 380000
+    SLIME: 420000
+    BREEZE: 600000
+    GLOW_SQUID: 650000
+    ENDERMAN: 800000
+    GUARDIAN: 850000
+    WITCH: 1200000
+    IRON_GOLEM: 2000000
+    WITHER_SKELETON: 8000000
+    RABBIT: 12000000
+
+# ------------------------------------------------------------
+# Upgrades de nível (modelo linear em ticks). Tudo customizável:
+#   moeda, fator (sobre valor/divisor), multiplicador-nivel,
+#   expoente-pilha (1 = linear no tamanho da pilha), nivel-maximo,
+#   efeito-por-nivel (quantidade), delay-base /
+#   reducao-ticks-por-nivel / delay-minimo (velocidades),
+#   permissao (vazio = permissao-upgrade).
+# ATENÇÃO custo: com multiplicador-nivel 2.0 o custo DOBRA a cada
+# nível; com 18/19 níveis os últimos ficam astronômicos. Calibre
+# o multiplicador (ex. 1.3-1.5) se quiser a curva mais suave.
+# ------------------------------------------------------------
+upgrades:
+  quantidade:
+    modelo-niveis: linear-ticks
+    moeda: essencia
+    fator: 1.5
+    multiplicador-nivel: 2.0
+    expoente-pilha: 1.0
+    nivel-maximo: 10
+    # +N mobs por geração a cada nível
+    efeito-por-nivel: 1
+    permissao: ''
+  velocidade-minima:
+    modelo-niveis: linear-ticks
+    moeda: essencia
+    fator: 1.0
+    multiplicador-nivel: 2.0
+    expoente-pilha: 1.0
+    nivel-maximo: 18
+    # Delay base de referência (ticks). Se o RoseStacker/tile tiver
+    # base real diferente, o passo aplica sobre a base real.
+    delay-base: 200
+    # -N ticks por nível (200 -> 190 -> ... -> 20 no nível 18)
+    reducao-ticks-por-nivel: 10
+    # piso do delay em ticks (20 ticks = 1 segundo)
+    delay-minimo: 20
+    permissao: ''
+  velocidade-maxima:
+    modelo-niveis: linear-ticks
+    moeda: essencia
+    fator: 1.0
+    multiplicador-nivel: 2.0
+    expoente-pilha: 1.0
+    nivel-maximo: 19
+    delay-base: 800
+    # -N ticks por nível (800 -> 760 -> ... -> 80 no 18 -> 60 no 19)
+    reducao-ticks-por-nivel: 40
+    delay-minimo: 60
+    permissao: ''
+
+# ------------------------------------------------------------
+# Toggles pagos UMA vez (Cash). Depois de comprar, o botão vira
+# "já possui" e liga/desliga sem pagar de novo; desligado volta
+# ao comportamento padrão do RoseStacker naquele spawner.
+# custo multiplica pela pilha se multiplicar-pilha: true.
+# ignorar-condicoes: o addon clona as settings do RoseStacker só
+# daquele spawner e filtra as condições (mantém espaço livre e
+# teto de entidades: o mob nasce perto do spawner, visível).
+# Se a versão do RoseStacker mudar e a técnica falhar, o
+# plugin avisa no console e NÃO cobra (fail-closed).
+# ------------------------------------------------------------
+toggles:
+  sem-ia:
+    moeda: cash
+    custo: 20
+    multiplicar-pilha: false
+    habilitado: true
+    permissao: ''
+  silencioso:
+    moeda: cash
+    custo: 10
+    multiplicar-pilha: false
+    habilitado: true
+    permissao: ''
+  ignorar-luz:
+    moeda: cash
+    custo: 50
+    multiplicar-pilha: false
+    habilitado: true
+    permissao: ''
+    # Fora da venda/GUI por padrão (provisório). Quem já comprou
+    # mantém e liga/desliga. true = volta a vender e mostrar.
+    venda-habilitada: false
+  ignorar-condicoes:
+    moeda: cash
+    custo: 75
+    multiplicar-pilha: false
+    habilitado: true
+    permissao: ''
+    venda-habilitada: true
+    # true = mob que nascer dentro de bloco sólido é realocado
+    # para o espaço livre mais perto do spawner.
+    posicao-visivel: true
