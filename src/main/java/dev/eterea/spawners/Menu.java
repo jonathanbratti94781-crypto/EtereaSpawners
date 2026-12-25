@@ -82,17 +82,79 @@ public final class Menu {
         player.openInventory(inv);
     }
 
-    /** Variante visual do botão conforme posse/estado do toggle. */
+    /**
+     * Variante visual do botão conforme posse/estado. Toggle comprado
+     * usa possui-ativado/possui-desativado; upgrade no teto usa
+     * nivel-maximo. Sem variante (menus.yml antigo) ou variante sem
+     * lore, a lore padrão de já possui/máximo entra no lugar: nunca
+     * mostra custo "-"/saldo/"Clique para comprar" depois de comprado.
+     */
     private Settings.MenuItem varianteDe(Settings.MenuItem item,
                                          StackedSpawner spawner, SpawnerData data) {
-        if (!item.acao().startsWith("toggle:") || item.variantes().isEmpty())
-            return item;
-        String id = item.acao().substring("toggle:".length());
-        if (data.owns(id))
-            return item.variante(data.switchOn(id) ? "possui-ativado" : "possui-desativado");
-        if (id.equals("sem-ia") && spawner.getStackSettings().isMobAIDisabled())
-            return item.variante("possui-ativado");
-        return item.variante("nao-possui");
+        if (item.acao().startsWith("toggle:")) {
+            String id = item.acao().substring("toggle:".length());
+            boolean configAtivo = id.equals("sem-ia") && !data.owns(id)
+                    && spawner.getStackSettings().isMobAIDisabled();
+            if (data.owns(id) || configAtivo) {
+                String chave = data.owns(id) && !data.switchOn(id)
+                        ? "possui-desativado" : "possui-ativado";
+                Settings.MenuItem v = item.variante(chave);
+                Settings.MenuItem def = item.variantes().get(chave);
+                if (def == null || def.lore() == null || def.lore().isEmpty())
+                    v = v.comLore(lorePadraoPossui(item.lore()));
+                return v;
+            }
+            return item.variante("nao-possui");
+        }
+        if (item.acao().startsWith("comprar:")) {
+            String id = item.acao().substring("comprar:".length());
+            Settings.UpgradeCfg cfg = plugin.settings().upgrades.get(id);
+            if (cfg != null && data.level(id) >= cfg.nivelMaximo()) {
+                Settings.MenuItem v = item.variante("nivel-maximo");
+                Settings.MenuItem def = item.variantes().get("nivel-maximo");
+                if (def == null || def.lore() == null || def.lore().isEmpty())
+                    v = v.comLore(lorePadraoMaximo(item.lore()));
+                return v;
+            }
+        }
+        return item;
+    }
+
+    /** Lore de toggle já comprado sem variante: descrição + estado + clique. */
+    static List<String> lorePadraoPossui(List<String> base) {
+        List<String> lore = semLinhasDeCompra(base);
+        lore.add("");
+        lore.add("{estado}");
+        lore.add("");
+        lore.add("{clique}");
+        return lore;
+    }
+
+    /** Lore de upgrade no nível máximo sem variante. */
+    static List<String> lorePadraoMaximo(List<String> base) {
+        List<String> lore = semLinhasDeCompra(base);
+        lore.add("");
+        lore.add("{clique}");
+        return lore;
+    }
+
+    /** Remove custo/saldo/clique-para-comprar da lore base, mantém a descrição. */
+    static List<String> semLinhasDeCompra(List<String> base) {
+        List<String> lore = new ArrayList<>();
+        if (base != null)
+            for (String linha : base) {
+                String l = linha == null ? "" : linha;
+                String low = l.toLowerCase(Locale.ROOT);
+                if (l.contains("{custo") || l.contains("{saldo")
+                        || l.contains("{clique}") || l.contains("{proximo}")
+                        || low.contains("clique para comprar")
+                        || low.contains("custo:") || low.contains("saldo:"))
+                    continue;
+                lore.add(l);
+            }
+        while (!lore.isEmpty() && lore.get(lore.size() - 1).isBlank())
+            lore.remove(lore.size() - 1);
+        return lore;
     }
 
     private Map<String, String> basePlaceholders(Player player, StackedSpawner spawner,
@@ -120,6 +182,8 @@ public final class Menu {
         m.put("saldo-cash-formatado", saldoFormatado(player, "cash"));
         m.put("moeda-essencia", v.moedaNome("essencia"));
         m.put("moeda-cash", v.moedaNome("cash"));
+        m.put("simbolo-essencia", v.moedaSimbolo("essencia"));
+        m.put("simbolo-cash", v.moedaSimbolo("cash"));
         m.putAll(data.placeholders(v));
         return m;
     }
@@ -152,6 +216,7 @@ public final class Menu {
             m.put("custo-formatado", maximo ? "-" : v.formatValor(cfg.moeda(), custo));
             m.put("moeda", v.moedaNome(cfg.moeda()));
             m.put("moeda-id", cfg.moeda());
+            m.put("simbolo", v.moedaSimbolo(cfg.moeda()));
             m.put("saldo", saldo(player, cfg.moeda()));
             m.put("saldo-formatado", saldoFormatado(player, cfg.moeda()));
             m.put("estado", nivel + "/" + cfg.nivelMaximo());
@@ -191,6 +256,7 @@ public final class Menu {
                     : v.formatValor(cfg.moeda(), custo));
             m.put("moeda", v.moedaNome(cfg.moeda()));
             m.put("moeda-id", cfg.moeda());
+            m.put("simbolo", v.moedaSimbolo(cfg.moeda()));
             m.put("saldo", saldo(player, cfg.moeda()));
             m.put("saldo-formatado", saldoFormatado(player, cfg.moeda()));
             m.put("estado", configAtivo ? v.status("ativo-config")
@@ -245,6 +311,21 @@ public final class Menu {
             List<String> lore = new ArrayList<>();
             for (String line : def.lore()) lore.add(Texts.fill(line, placeholders));
             meta.setLore(lore);
+            if (def.modelo() != null && def.modelo() > 0)
+                meta.setCustomModelData(def.modelo());
+            if (def.fonte() != null && !def.fonte().isBlank()) {
+                try {
+                    net.kyori.adventure.key.Key fonte =
+                            net.kyori.adventure.key.Key.key(def.fonte().trim());
+                    if (meta.displayName() != null)
+                        meta.displayName(meta.displayName().font(fonte));
+                    if (meta.lore() != null)
+                        meta.lore(meta.lore().stream()
+                                .map(c -> c.font(fonte)).toList());
+                } catch (Throwable ignored) {
+                    // fonte inválida: mantém nome/lore sem fonte
+                }
+            }
             if (def.glow()) {
                 meta.addEnchant(Enchantment.UNBREAKING, 1, true);
                 meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);

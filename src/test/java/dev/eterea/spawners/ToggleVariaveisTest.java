@@ -80,6 +80,8 @@ class ToggleVariaveisTest {
         assertEquals("Ignorar Condições", v.nomeUpgrade("ignorar-condicoes"));
         assertEquals("Essência", v.moedaNome("essencia"));
         assertEquals("45 ✦", v.formatValor("essencia", 45));
+        assertEquals("✦", v.moedaSimbolo("essencia"));
+        assertEquals("◆", v.moedaSimbolo("cash"));
         assertEquals("1.234 ◆", v.formatValor("cash", 1234));
         assertEquals("&aJá possui ▪ Ativado", v.statusToggle(true, true));
         assertEquals("&eJá possui ▪ Desativado", v.statusToggle(true, false));
@@ -101,6 +103,7 @@ class ToggleVariaveisTest {
         assertEquals("Não", v.texto("nao"));           // chave nova entrou
         assertEquals("Porco", v.nomeMob("PIG"));       // seção nova entrou
         assertEquals("45 E", v.formatValor("essencia", 45)); // símbolo dele
+        assertEquals("E", v.moedaSimbolo("essencia"));
         assertEquals("Essência", v.moedaNome("essencia"));    // campo novo
         String texto = Files.readString(f.toPath());
         assertTrue(texto.contains("SIM!"));

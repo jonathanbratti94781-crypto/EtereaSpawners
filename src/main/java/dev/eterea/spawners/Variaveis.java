@@ -71,7 +71,7 @@ public final class Variaveis {
         moeda("essencia", "Essência", "✦");
         moeda("cash", "Cash", "◆");
         COMENTARIOS.put("moedas",
-                "Moeda: nome ({moeda}), símbolo e formato do valor formatado\n"
+                "Moeda: nome ({moeda}), símbolo ({simbolo}) e formato do valor formatado\n"
                 + "# ({custo-formatado}, {saldo-formatado}, {valor-formatado}).\n"
                 + "# posicao: antes = ✦ 45 · depois = 45 ✦");
     }
@@ -275,6 +275,11 @@ public final class Variaveis {
     public String moedaNome(String moeda) {
         String v = yaml.getString("moedas." + moeda.toLowerCase(Locale.ROOT) + ".nome");
         return v != null && !v.isBlank() ? v : prettify(moeda);
+    }
+
+    /** Símbolo sozinho da moeda ({simbolo}), do variaveis.yml. */
+    public String moedaSimbolo(String moeda) {
+        return moedaCampo(moeda, "simbolo", "");
     }
 
     private String moedaCampo(String moeda, String campo, String padrao) {

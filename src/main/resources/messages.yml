@@ -1,6 +1,6 @@
 # Mensagens do EtereaSpawners. Cores: &#RRGGBB (hex por letra) e & legados.
 # Placeholders variam por mensagem: {upgrade} {nivel} {valor} {moeda}
-# {saldo} {spawner} {pilha} {estado} {valor-formatado} {saldo-formatado} {moeda-id}
+# {saldo} {spawner} {pilha} {estado} {valor-formatado} {saldo-formatado} {moeda-id} {simbolo}
 # Nome de upgrade/moeda/status vem do variaveis.yml.
 prefixo: '&#283CB0E&#5264C7t&#7D8BDEe&#A7B3F5r&#6878D3e&#283CB0a &8▪ &r'
 sem-permissao: '{prefixo}&cVocê não tem permissão para isso.'

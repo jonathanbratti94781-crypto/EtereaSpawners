@@ -7,18 +7,22 @@
 #
 #  Placeholders nos botões de upgrade/toggle:
 #    {upgrade} {nivel} {max} {proximo} {custo} {custo-formatado}
-#    {moeda} {saldo} {saldo-formatado} {estado} {possui} {ligado}
+#    {moeda} {simbolo} {saldo} {saldo-formatado} {estado} {possui} {ligado}
 #    {clique} {spawner} {spawner-tipo} {pilha} {pilha-texto}
 #    {delay-min} {delay-max} (+ -segundos) {quantidade-extra}
 #    {delay-base} {reducao-ticks} {delay-minimo} {delay-atual}
 #    {delay-proximo} (+ -segundos) {quantidade-proxima-extra}
 #    {saldo-essencia} {saldo-cash} (+ versões -formatado)
+#    {moeda-essencia} {moeda-cash} {simbolo-essencia} {simbolo-cash}
 #    {sem-ia} {silencioso} {ignorar-condicoes} (+ -possui/-ligado)
 #  Nome do mob/upgrade/status/moeda vem do variaveis.yml.
 #
 #  Toggle comprado: o botão usa a variante possui-ativado /
-#  possui-desativado (ícone/nome/lore/glow próprios, campo que
-#  faltar herda do botão) e o clique liga/desliga sem custo.
+#  possui-desativado; upgrade no teto usa nivel-maximo. Variante
+#  é item completo (icone/nome/lore/glow/modelo/fonte), campo
+#  ausente herda do botão base, e o clique liga/desliga sem
+#  custo/confirmação. Sem variante no arquivo, entra a lore
+#  padrão de já possui/máximo (sem custo/saldo/comprar).
 #  Sem compra, vale nao-possui (ou o botão base).
 #  Ignorar Luz fora da venda some da GUI (só aparece pra quem
 #  já comprou); a letra l continua aceita no layout antigo.
@@ -64,6 +68,17 @@ principal:
         - '{clique}'
       glow: false
       acao: 'comprar:quantidade'
+      variantes:
+        nivel-maximo:
+          icone: CHEST
+          nome: '&#C9A227Quantidade &8▪ &f{nivel}/{max}'
+          glow: true
+          modelo: 0
+          fonte: ''
+          lore:
+            - '&7+1 mob por geração a cada nível.'
+            - ''
+            - '{clique}'
     m:
       icone: CLOCK
       nome: '&#C9A227Velocidade Mínima &8▪ &f{nivel}/{max}'
@@ -78,6 +93,17 @@ principal:
         - ''
         - '{clique}'
       acao: 'comprar:velocidade-minima'
+      variantes:
+        nivel-maximo:
+          icone: CLOCK
+          nome: '&#C9A227Velocidade Mínima &8▪ &f{nivel}/{max}'
+          glow: true
+          modelo: 0
+          fonte: ''
+          lore:
+            - '&7Reduz o delay mínimo em {reducao-ticks} ticks por nível.'
+            - ''
+            - '{clique}'
     M:
       icone: REPEATER
       nome: '&#C9A227Velocidade Máxima &8▪ &f{nivel}/{max}'
@@ -92,6 +118,17 @@ principal:
         - ''
         - '{clique}'
       acao: 'comprar:velocidade-maxima'
+      variantes:
+        nivel-maximo:
+          icone: REPEATER
+          nome: '&#C9A227Velocidade Máxima &8▪ &f{nivel}/{max}'
+          glow: true
+          modelo: 0
+          fonte: ''
+          lore:
+            - '&7Reduz o delay máximo em {reducao-ticks} ticks por nível.'
+            - ''
+            - '{clique}'
     a:
       icone: ZOMBIE_HEAD
       nome: '&#C9A227Sem IA &8▪ &f{estado}'
@@ -105,7 +142,11 @@ principal:
       acao: 'toggle:sem-ia'
       variantes:
         possui-ativado:
+          icone: ZOMBIE_HEAD
+          nome: '&#C9A227Sem IA &8▪ &aAtivado'
           glow: true
+          modelo: 0
+          fonte: ''
           lore:
             - '&7Mobs nascem sem inteligência artificial.'
             - ''
@@ -113,6 +154,11 @@ principal:
             - ''
             - '{clique}'
         possui-desativado:
+          icone: ZOMBIE_HEAD
+          nome: '&#C9A227Sem IA &8▪ &eDesativado'
+          glow: false
+          modelo: 0
+          fonte: ''
           lore:
             - '&7Mobs nascem sem inteligência artificial.'
             - ''
@@ -132,7 +178,11 @@ principal:
       acao: 'toggle:silencioso'
       variantes:
         possui-ativado:
+          icone: NOTE_BLOCK
+          nome: '&#C9A227Silencioso &8▪ &aAtivado'
           glow: true
+          modelo: 0
+          fonte: ''
           lore:
             - '&7Mobs nascem sem fazer som.'
             - ''
@@ -140,6 +190,11 @@ principal:
             - ''
             - '{clique}'
         possui-desativado:
+          icone: NOTE_BLOCK
+          nome: '&#C9A227Silencioso &8▪ &eDesativado'
+          glow: false
+          modelo: 0
+          fonte: ''
           lore:
             - '&7Mobs nascem sem fazer som.'
             - ''
@@ -161,7 +216,11 @@ principal:
       acao: 'toggle:ignorar-condicoes'
       variantes:
         possui-ativado:
+          icone: NETHER_STAR
+          nome: '&#C9A227Ignorar Condições &8▪ &aAtivado'
           glow: true
+          modelo: 0
+          fonte: ''
           lore:
             - '&7Ignora as condições de spawn do mob,'
             - '&7nascendo perto do spawner, visível.'
@@ -170,6 +229,11 @@ principal:
             - ''
             - '{clique}'
         possui-desativado:
+          icone: NETHER_STAR
+          nome: '&#C9A227Ignorar Condições &8▪ &eDesativado'
+          glow: false
+          modelo: 0
+          fonte: ''
           lore:
             - '&7Ignora as condições de spawn do mob,'
             - '&7nascendo perto do spawner, visível.'

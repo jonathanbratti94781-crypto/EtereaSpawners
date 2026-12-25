@@ -244,7 +244,8 @@ public final class EtereaSpawners extends JavaPlugin {
                     "estado", v.status("ativado"),
                     "valor", v.formatNumero(moeda, custo),
                     "valor-formatado", v.formatValor(moeda, custo),
-                    "moeda", v.moedaNome(moeda), "moeda-id", moeda));
+                    "moeda", v.moedaNome(moeda), "moeda-id", moeda,
+                    "simbolo", v.moedaSimbolo(moeda)));
         } else {
             if (moeda.equalsIgnoreCase("essencia")) data.investidoEssencia += custo;
             store.save(data);
@@ -252,7 +253,8 @@ public final class EtereaSpawners extends JavaPlugin {
                     "nivel", String.valueOf(data.level(id)),
                     "valor", v.formatNumero(moeda, custo),
                     "valor-formatado", v.formatValor(moeda, custo),
-                    "moeda", v.moedaNome(moeda), "moeda-id", moeda));
+                    "moeda", v.moedaNome(moeda), "moeda-id", moeda,
+                    "simbolo", v.moedaSimbolo(moeda)));
         }
         menu.open(player, spawner);
     }
@@ -284,11 +286,11 @@ public final class EtereaSpawners extends JavaPlugin {
             if (provider == EconomyHook.Provider.VAULT) {
                 getLogger().warning("Moeda '" + moeda + "' fora de "
                         + "pagamento.vault.moedas: compra recusada sem cobrar.");
-                send(player, "moeda-vault", Map.of("moeda", v.moedaNome(moeda)));
+                send(player, "moeda-vault", Map.of("moeda", v.moedaNome(moeda), "simbolo", v.moedaSimbolo(moeda)));
             } else {
                 getLogger().warning("Moeda '" + moeda + "' não existe no EtereaEconomy. "
                         + "Crie a moeda (ver LEIA-ME) ou ajuste o config.");
-                send(player, "moeda-inexistente", Map.of("moeda", v.moedaNome(moeda)));
+                send(player, "moeda-inexistente", Map.of("moeda", v.moedaNome(moeda), "simbolo", v.moedaSimbolo(moeda)));
             }
             return false;
         }
@@ -298,6 +300,7 @@ public final class EtereaSpawners extends JavaPlugin {
                     "valor", v.formatNumero(moeda, custo),
                     "valor-formatado", v.formatValor(moeda, custo),
                     "moeda", v.moedaNome(moeda), "moeda-id", moeda,
+                    "simbolo", v.moedaSimbolo(moeda),
                     "saldo", saldo == null ? "0" : v.formatNumero(moeda, saldo),
                     "saldo-formatado", saldo == null ? "0" : v.formatValor(moeda, saldo)));
             return false;

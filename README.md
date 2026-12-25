@@ -58,7 +58,15 @@ saldo, fora da lista recusa sem cobrar). `pagamento.provedor:
 auto|eterea|vault` força um provedor; o console avisa qual está ativo.
 Variáveis de exibição ficam no `variaveis.yml` (nome do mob/upgrade,
 status, moeda/formato), gerado preenchido com append sem apagar
-edições.
+edições. Nos menus/mensagens, `{moeda}` é o nome da moeda do botão,
+`{simbolo}` só o símbolo dela (✦/◆) e `{custo-formatado}`/
+`{saldo-formatado}` o valor com símbolo; nas estatísticas valem
+`{moeda-essencia}`/`{moeda-cash}` e `{simbolo-essencia}`/`{simbolo-cash}`.
+Toggle comprado troca o botão pela variante `possui-ativado`/
+`possui-desativado` e upgrade no teto pela `nivel-maximo` (item
+completo: icone/nome/lore/glow/modelo/fonte, campo ausente herda);
+sem variante no `menus.yml`, a lore padrão de já possui/máximo
+entra sem custo/saldo/"clique para comprar".
 
 ## Comandos e permissões
 

@@ -37,12 +37,22 @@ public final class Settings {
 
     public record MenuItem(String icone, String iconeFallback, String nome,
                            List<String> lore, boolean glow, String acao,
-                           Map<String, MenuItem> variantes) {
+                           Map<String, MenuItem> variantes,
+                           Integer modelo, String fonte) {
         public MenuItem(String icone, String iconeFallback, String nome,
                         List<String> lore, boolean glow, String acao) {
-            this(icone, iconeFallback, nome, lore, glow, acao, Map.of());
+            this(icone, iconeFallback, nome, lore, glow, acao, Map.of(), null, null);
         }
-        /** Variante visual (possui-ativado/possui-desativado/nao-possui). */
+        public MenuItem(String icone, String iconeFallback, String nome,
+                        List<String> lore, boolean glow, String acao,
+                        Map<String, MenuItem> variantes) {
+            this(icone, iconeFallback, nome, lore, glow, acao, variantes, null, null);
+        }
+        /**
+         * Variante visual completa (possui-ativado/possui-desativado/
+         * nao-possui/nivel-maximo): icone/nome/lore/glow/modelo/fonte
+         * da variante vencem; campo ausente herda do botão base.
+         */
         public MenuItem variante(String chave) {
             MenuItem v = variantes.get(chave);
             if (v == null) return this;
@@ -51,7 +61,13 @@ public final class Settings {
                     v.iconeFallback != null ? v.iconeFallback : iconeFallback,
                     v.nome != null ? v.nome : nome,
                     v.lore != null && !v.lore.isEmpty() ? v.lore : lore,
-                    v.glow, acao, variantes);
+                    v.glow, acao, variantes,
+                    v.modelo != null ? v.modelo : modelo,
+                    v.fonte != null ? v.fonte : fonte);
+        }
+        public MenuItem comLore(List<String> novaLore) {
+            return new MenuItem(icone, iconeFallback, nome, novaLore, glow,
+                    acao, variantes, modelo, fonte);
         }
     }
 
@@ -264,8 +280,7 @@ public final class Settings {
                 }
             }
             if (!lore.equals(item.lore()))
-                itens.put(e.getKey(), new MenuItem(item.icone(), item.iconeFallback(),
-                        item.nome(), lore, item.glow(), item.acao(), item.variantes()));
+                itens.put(e.getKey(), item.comLore(lore));
         }
         if (mudou) {
             s.menus.put("principal", new MenuDef(principal.titulo(),
@@ -300,11 +315,15 @@ public final class Settings {
                         v.getString("nome"),
                         v.getStringList("lore"),
                         v.getBoolean("glow", sec.getBoolean("glow", false)),
-                        sec.getString("acao", "info")));
+                        sec.getString("acao", "info"), Map.of(),
+                        v.contains("modelo") ? v.getInt("modelo") : null,
+                        v.getString("fonte")));
             }
         return new MenuItem(icone, fallback, sec.getString("nome", " "),
                 sec.getStringList("lore"), sec.getBoolean("glow", false),
-                sec.getString("acao", "info"), variantes);
+                sec.getString("acao", "info"), variantes,
+                sec.contains("modelo") ? sec.getInt("modelo") : null,
+                sec.getString("fonte"));
     }
 
     private static YamlConfiguration loadYaml(File file, List<String> erros) {
